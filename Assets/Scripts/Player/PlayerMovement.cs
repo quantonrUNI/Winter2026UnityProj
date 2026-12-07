@@ -6,24 +6,33 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float moveSpeed = 4;
 
     private InputAction moveInput;
+    private InputAction interactInput;
 
     Rigidbody rb;
 
     Vector3 playerDirection;
+
+    private void Awake()
+    {
+        moveInput = InputSystem.actions.FindAction("Move");
+        interactInput = InputSystem.actions.FindAction("Interact", true);
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
-
-        moveInput = InputSystem.actions.FindAction("Move");
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (interactInput.WasPressedThisFrame())
+        {
+            Debug.Log("E pressed");
+            Interact();
+        }
     }
 
     private void FixedUpdate()
@@ -46,5 +55,15 @@ public class PlayerMovement : MonoBehaviour
         Vector3 velocity = playerDirection * moveSpeed;
         velocity.y = rb.linearVelocity.y; //keep y velocity
         rb.linearVelocity = velocity;
+    }
+
+    void Interact() //when E is pressed
+    {
+        Debug.Log("interacting");
+
+        if(SceneManagerScript.sceneManagerInstance != null)
+        {
+            SceneManagerScript.sceneManagerInstance.LoadRandomDreamScene();
+        }
     }
 }
