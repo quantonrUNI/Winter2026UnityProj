@@ -3,7 +3,8 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] Camera mainCamera;
-    [SerializeField] float moveSpeed = 4;
+    [SerializeField] float moveSpeed = 3;
+    [SerializeField] float gravity = -20;
 
     private InputAction moveInput;
     private InputAction interactInput;
@@ -23,6 +24,7 @@ public class PlayerMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
+        Physics.gravity = new Vector3(0, gravity, 0); 
     }
 
     // Update is called once per frame
