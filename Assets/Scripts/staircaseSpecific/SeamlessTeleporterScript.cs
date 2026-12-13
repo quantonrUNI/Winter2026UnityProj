@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class firstFloorTeleporterScript : MonoBehaviour
+public class SeamlessTeleporterScript : MonoBehaviour
 {
     /*
         a problem i encountered trying to program this was how to make it go both ways, because making a teleporter one way is simple, but having the same script go both ways is
@@ -25,19 +25,21 @@ public class firstFloorTeleporterScript : MonoBehaviour
     /// <summary>
     /// Determines whether teleportation targets the Weird Steps area.bool readyToDispelJustTeleported = false;
     /// </summary>
-    [SerializeField] bool toWeirdSteps = true;
+    [SerializeField] bool toWeirdSteps = true; //going to the next steps or not
     [SerializeField] GameObject player;
-    float teleportDistanceX = 24f;
+    [SerializeField] float teleportDistanceX = 0f;
+    [SerializeField] float teleportDistanceY = 0f;
 
     private void OnTriggerEnter(Collider other)
     {
         Debug.Log(other.tag);
-        if (other.tag == "MainCamera") // && !justTeleported)
+        if (other.CompareTag("MainCamera")) // && !justTeleported)
         {
             Vector3 pos = player.gameObject.transform.position;
             //justTeleported = true;
             if (toWeirdSteps)
             {
+                Debug.Log(teleportDistanceX);
                 player.gameObject.transform.position = new Vector3(pos.x + teleportDistanceX, pos.y, pos.z);
             }
             else

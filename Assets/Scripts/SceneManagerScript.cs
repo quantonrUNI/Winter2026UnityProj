@@ -13,7 +13,8 @@ public class SceneManagerScript : MonoBehaviour
     {
         if(sceneManagerInstance != null) //because scenemanagerinstance is static it will persist throughout scene switches. basically only the first time the scenemanager exists will this code run (hopefully) even if the object exists in other scenes or the first scene is reloaded
         {
-            Destroy(gameObject); return;
+            Destroy(gameObject); 
+            return;
         }
         sceneManagerInstance = this;
         DontDestroyOnLoad(gameObject); //dont kill this when going to next scene

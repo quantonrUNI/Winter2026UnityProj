@@ -22,7 +22,7 @@ public class toggleLightTriggerScript : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Player")
+        if (other.CompareTag("Player"))
         {
             Debug.Log("player detected");
             light.enabled = true;
@@ -31,7 +31,7 @@ public class toggleLightTriggerScript : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if(other.tag == "Player")
+        if(other.CompareTag("Player"))
         {
             Debug.Log("player leaving");
             light.enabled = false;

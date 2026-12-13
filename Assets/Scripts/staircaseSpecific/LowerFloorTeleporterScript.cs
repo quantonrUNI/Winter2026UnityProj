@@ -18,7 +18,7 @@ public class LowerFloorTeleporterScript : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.tag == "Player") //if its the player teleport them to the same place but just on the lower floor so it looks like they went up to the same floor
+        if(other.CompareTag("Player")) //if its the player teleport them to the same place but just on the lower floor so it looks like they went up to the same floor
         {
             Vector3 pos = other.gameObject.transform.position;
             other.gameObject.transform.position = new Vector3(pos.x, pos.y + teleportDistance, pos.z);

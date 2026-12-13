@@ -3,7 +3,32 @@ guid: d8fb48a6ef4d2874481684f8800bb2ba
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MetallicTextures
+    second: {fileID: 2100000, guid: 95a8897a1ef969745b52ec3f78ff527f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Street1Background
+    second: {fileID: 2100000, guid: ea47fbb3de1cd214c9dce3562a6b5e5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: floruescent light
+    second: {fileID: 2100000, guid: 3041621665cb46b4a9f57d2e94aa5614, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: outsideStaircase1Tex
+    second: {fileID: 2100000, guid: 8e3ce97829d79334a8bc48abd9ff38c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: pavement
+    second: {fileID: 2100000, guid: 4ec7ef0b19c5d1f498bbf0cd4097fd08, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
