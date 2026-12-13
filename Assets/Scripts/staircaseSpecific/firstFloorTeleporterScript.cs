@@ -14,47 +14,56 @@ public class firstFloorTeleporterScript : MonoBehaviour
 
         I also had a really frustrating bug programming this code, that being the first teleport there worked fine, but going back was very buggy and triggered the teleport
         over and over. I solved this bug by making a trace table and discovered that i just never set readyToDispel back to false.
+
+        After writing this i encountered an annoying problem where if the collider was inside the teleporter and moved back towards the way it came from it would go back without
+        teleporting back. This is hard to explain without showing it but I hope whoever is reading this understands. after a while of bug fixing i figured out to fix it i would 
+        have to ditch all this logic i spent ages planning and just space the teleporters apart by double the width of the camera collider. at least i got it working but it is now 
+        much less impressive code which is frustrating. I have left the old logic in, commented out because it is still useful logic I might need later.
      */
 
-    static bool justTeleported = false;
-    bool readyToDispelJustTeleported = false;
+    //static bool justTeleported = false;
+    /// <summary>
+    /// Determines whether teleportation targets the Weird Steps area.bool readyToDispelJustTeleported = false;
+    /// </summary>
     [SerializeField] bool toWeirdSteps = true;
+    [SerializeField] GameObject player;
     float teleportDistanceX = 24f;
 
     private void OnTriggerEnter(Collider other)
     {
         Debug.Log(other.tag);
-        if (other.tag == "Player" && !justTeleported)
+        if (other.tag == "MainCamera") // && !justTeleported)
         {
-            Vector3 pos = other.gameObject.transform.position;
-            justTeleported = true;
+            Vector3 pos = player.gameObject.transform.position;
+            //justTeleported = true;
             if (toWeirdSteps)
             {
-                other.gameObject.transform.position = new Vector3(pos.x + teleportDistanceX, pos.y, pos.z);
+                player.gameObject.transform.position = new Vector3(pos.x + teleportDistanceX, pos.y, pos.z);
             }
             else
             {
-                other.gameObject.transform.position = new Vector3(pos.x - teleportDistanceX, pos.y, pos.z); //if the player goes back this should teleport them back
+                player.gameObject.transform.position = new Vector3(pos.x - teleportDistanceX, pos.y, pos.z); //if the player goes back this should teleport them back
             }
 
             
-            Debug.Log("justTeleported set to true on " + gameObject.name);
+            //Debug.Log("justTeleported set to true on " + gameObject.name);
         }
-        else if(other.tag == "Player") //if the player has entered it from teleporting allow this OnTriggerExit to work
+        /*
+        else if(other.tag == "MainCamera") //if the player has entered it from teleporting allow this OnTriggerExit to work
         {
             readyToDispelJustTeleported = true;
             Debug.Log("ready to dispel");
         }
-    }
+         */
 
-    private void OnTriggerStay(Collider other)
-    {
     }
 
     
     private void OnTriggerExit(Collider other)
     {
-        if (readyToDispelJustTeleported){
+
+        /*
+            if (readyToDispelJustTeleported){
             justTeleported = false;
             readyToDispelJustTeleported = false;
             Debug.Log("justTeleported set to false on " + gameObject.name);
@@ -63,6 +72,7 @@ public class firstFloorTeleporterScript : MonoBehaviour
         {
 
         }
+         */
     }
     
 }
